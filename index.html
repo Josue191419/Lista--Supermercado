@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Lista de compras para el supermercado con escáner de código de barras y total en colones.">
+  <meta name="description" content="Lista de compras con lectura de etiquetas de precio por cámara y total en colones.">
   <title>Lista del súper</title>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -36,6 +36,8 @@
         <button class="btn" type="button" id="scan-button">Escanear código</button>
         <button class="btn btn--primary" type="submit">Agregar a la lista</button>
       </div>
+      <button class="btn btn--block" type="button" id="price-label-button">Fotografiar etiqueta de precio</button>
+      <input id="price-label-input" type="file" accept="image/*" capture="environment" hidden>
       <p class="status" id="status" role="status"></p>
     </form>
 

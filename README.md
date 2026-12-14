@@ -14,6 +14,7 @@ lista-super/
 └── js/
     ├── main.js         Punto de entrada: conecta eventos, estado y vista
     ├── catalog.js      Consulta nombre y precios públicos por código
+    ├── price-label.js  OCR local para leer etiquetas de precio
     ├── store.js        Estado: agregar, cambiar cantidad, borrar, totales (sin DOM)
     ├── ui.js           Única capa que toca el DOM
     ├── scanner.js      Cámara y lector de códigos de barras
@@ -26,11 +27,13 @@ lista-super/
 
 Los módulos de JavaScript necesitan un servidor (no funcionan abriendo el archivo con doble clic). Usa la extensión **Live Server** de VS Code, o en la terminal: `python3 -m http.server 8000` y abre http://localhost:8000. El escáner requiere permiso para usar la cámara y una conexión segura (HTTPS o localhost). Si el navegador no ofrece `BarcodeDetector`, usa el lector ZXing local de `js/vendor/zxing.min.js`.
 
-Después de leer un código, la app busca el nombre en Open Food Facts y el último precio comunitario en colones reportado para Costa Rica en Open Prices. Solo agrega el producto automáticamente si encuentra ambos datos; muestra la fecha y el comercio reportados, ya que el precio puede estar desactualizado. Si no hay precio disponible, muestra el nombre y código para completar el precio. Solo se envía el código leído a esos servicios; las imágenes de cámara se procesan en el navegador.
+**Fotografiar etiqueta de precio** abre la cámara o el selector de imágenes. El OCR en español corre localmente en el navegador, llena nombre y precio para que los revises y luego agregues. La foto no se envía a ningún servicio.
+
+Al escanear un código, la app busca el nombre en Open Food Facts y el último precio comunitario en colones reportado para Costa Rica en Open Prices. Solo agrega el producto automáticamente si encuentra ambos datos; muestra fecha y comercio reportados, ya que el precio puede estar desactualizado. Si no hay precio disponible, muestra el nombre y código para completar el precio. Solo el código se envía a esos servicios.
 
 ## Publicar en GitHub Pages
 
-Sube la carpeta completa a un repositorio → Settings → Pages → Deploy from a branch → `main` / `(root)`. Incluye también `js/vendor/zxing.min.js` y su licencia.
+Sube la carpeta completa a un repositorio → Settings → Pages → Deploy from a branch → `main` / `(root)`. Incluye `js/vendor/zxing.min.js` y toda la carpeta `js/vendor/tesseract/`, con los modelos y licencias.
 
 ## Cómo cambiar cosas
 

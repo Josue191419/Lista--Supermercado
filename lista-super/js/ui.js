@@ -18,6 +18,8 @@ export const elements = {
   clear: $("clear-button"),
   template: $("item-template"),
   scanButton: $("scan-button"),
+  priceLabelButton: $("price-label-button"),
+  priceLabelInput: $("price-label-input"),
   scanner: $("scanner"),
   scannerVideo: $("scanner-video"),
   scannerClose: $("scanner-close"),

@@ -1,0 +1,8 @@
+Tesseract.js 7.0.0 and tesseract.js-core 6.1.2 are distributed under Apache-2.0.
+Their license texts are included as TESSERACT-LICENSE.md and CORE-LICENSE.
+
+The Spanish OCR model spa.traineddata.gz is from @tesseract.js-data/spa 1.0.0.
+The package is MIT-licensed. The model data is from tessdata_best and is
+distributed under Apache-2.0; see TESSDATA-LICENSE.
+
+ZXing Browser is distributed separately under MIT in ../ZXING-LICENSE.txt.

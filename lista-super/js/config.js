@@ -24,6 +24,11 @@ export const MESSAGES = {
   priceUnavailable: (name) => `Encontré ${name}, pero no hay un precio en colones reportado para Costa Rica.`,
   scannedAdded: (name, amount, source) =>
     `Agregado al escanear: ${name} · ${amount}${source ? ` (precio reportado: ${source})` : ""}.`,
+  ocrStarting: "Preparando lector de texto en español...",
+  ocrProgress: (progress) => `Leyendo etiqueta: ${progress}%`,
+  ocrRead: (name, amount) => `Leí: ${name} · ${amount}. Revisa los datos antes de agregar.`,
+  ocrNoRead: "No pude leer nombre y precio. Acerca la etiqueta y toma una foto enfocada.",
+  ocrFailed: "No se pudo procesar la foto. Inténtalo otra vez con una imagen más clara.",
   clear: "Vaciar lista",
   clearConfirm: "Toca otra vez para vaciar",
   decrease: (name) => `Quitar una unidad de ${name}`,

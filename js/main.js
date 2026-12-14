@@ -2,6 +2,7 @@
 import { MESSAGES } from "./config.js";
 import { lookupPrice, lookupProduct } from "./catalog.js";
 import { formatMoney, parsePrice } from "./format.js";
+import { readPriceLabel } from "./price-label.js";
 import { createScanner } from "./scanner.js";
 import { createStore } from "./store.js";
 import * as ui from "./ui.js";
@@ -116,6 +117,32 @@ elements.items.addEventListener("click", handleListClick);
 elements.clear.addEventListener("click", handleClear);
 elements.scanButton.addEventListener("click", scanner.start);
 elements.scannerClose.addEventListener("click", scanner.stop);
+elements.priceLabelButton.addEventListener("click", () => elements.priceLabelInput.click());
+elements.priceLabelInput.addEventListener("change", async () => {
+  const image = elements.priceLabelInput.files?.[0];
+  if (!image) return;
+
+  elements.priceLabelButton.disabled = true;
+  ui.showStatus(MESSAGES.ocrStarting);
+  try {
+    const result = await readPriceLabel(image, (progress) => {
+      ui.showStatus(MESSAGES.ocrProgress(Math.round(progress * 100)));
+    });
+    if (!result) {
+      ui.showStatus(MESSAGES.ocrNoRead);
+      return;
+    }
+
+    ui.fillForm({ name: result.name, price: String(result.price) });
+    ui.showStatus(MESSAGES.ocrRead(result.name, formatMoney(result.price)));
+  } catch (error) {
+    console.error("Could not read the price label image.", error);
+    ui.showStatus(MESSAGES.ocrFailed);
+  } finally {
+    elements.priceLabelInput.value = "";
+    elements.priceLabelButton.disabled = false;
+  }
+});
 
 store.subscribe((state) => {
   setClearArmed(false);
