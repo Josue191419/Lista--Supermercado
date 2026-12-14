@@ -23,7 +23,7 @@ lista-super/
 
 ## Cómo probarlo
 
-Los módulos de JavaScript necesitan un servidor (no funcionan abriendo el archivo con doble clic). Usa la extensión **Live Server** de VS Code, o en la terminal: `python3 -m http.server 8000` y abre http://localhost:8000.
+Los módulos de JavaScript necesitan un servidor (no funcionan abriendo el archivo con doble clic). Usa la extensión **Live Server** de VS Code, o en la terminal: `python3 -m http.server 8000` y abre http://localhost:8000. El escáner requiere permiso para usar la cámara, una conexión segura (HTTPS o localhost) y un navegador compatible con `BarcodeDetector`; si no se cumplen esos requisitos, puedes ingresar el código manualmente.
 
 ## Publicar en GitHub Pages
 

@@ -14,6 +14,7 @@ export const MESSAGES = {
   added: (name) => `Agregado: ${name}.`,
   merged: (name, qty) => `Ya estaba en la lista: ahora tienes ${qty} de ${name}.`,
   scanUnsupported: "Este navegador no puede escanear. Escribe el nombre y el precio a mano.",
+  scanInsecure: "Para usar la cámara, abre esta página con HTTPS o desde localhost.",
   cameraDenied: "No se pudo abrir la cámara. Revisa el permiso o escribe los datos a mano.",
   codeKnown: "Producto conocido. Revisa el precio y toca Agregar.",
   codeNew: "Código leído. Escribe el nombre y el precio.",
