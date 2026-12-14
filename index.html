@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Lista de compras para el supermercado con escáner de código de barras y total en colones.">
+  <title>Lista del súper</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main class="app">
+    <section class="summary" aria-live="polite">
+      <p class="summary__count" id="summary-count"></p>
+      <p class="summary__total" id="summary-total"></p>
+    </section>
+
+    <form class="card" id="item-form" novalidate>
+      <div class="field">
+        <label class="field__label" for="field-name">Nombre del producto</label>
+        <input class="field__input" id="field-name" autocomplete="off" placeholder="Ej.: Arroz 1 kg">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label class="field__label" for="field-price">Precio (₡)</label>
+          <input class="field__input" id="field-price" inputmode="decimal" placeholder="0">
+        </div>
+        <div class="field">
+          <label class="field__label" for="field-code">Código de barras</label>
+          <input class="field__input" id="field-code" inputmode="numeric" placeholder="Opcional">
+        </div>
+      </div>
+      <div class="card__actions">
+        <button class="btn" type="button" id="scan-button">Escanear código</button>
+        <button class="btn btn--primary" type="submit">Agregar a la lista</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </form>
+
+    <section class="card">
+      <ul class="items" id="items"></ul>
+      <p class="empty" id="empty">La lista está vacía. Escanea o escribe tu primer producto.</p>
+      <div class="card__footer" id="list-footer" hidden>
+        <p class="hint">Si agregas el mismo producto, se suma la cantidad.</p>
+        <button class="btn btn--ghost btn--danger" type="button" id="clear-button"></button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="scanner" id="scanner" aria-label="Escáner de código de barras">
+    <video class="scanner__video" id="scanner-video" playsinline muted></video>
+    <p class="status">Apunta al código de barras.</p>
+    <button class="btn btn--block" type="button" id="scanner-close">Cerrar cámara</button>
+  </dialog>
+
+  <template id="item-template">
+    <li class="item">
+      <div>
+        <p class="item__name"></p>
+        <p class="item__unit"></p>
+      </div>
+      <p class="item__subtotal"></p>
+      <div class="item__controls">
+        <button class="btn btn--icon" type="button" data-action="decrease">−</button>
+        <span class="item__qty"></span>
+        <button class="btn btn--icon" type="button" data-action="increase">+</button>
+        <button class="btn btn--ghost btn--danger item__remove" type="button" data-action="remove">Borrar</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

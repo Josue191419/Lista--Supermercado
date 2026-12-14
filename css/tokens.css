@@ -1,0 +1,36 @@
+/* Variables de diseño: colores, espacios, radios y tipografía. */
+:root {
+  --color-bg: #f2f5f1;
+  --color-surface: #fff;
+  --color-text: #14302b;
+  --color-muted: #5d716c;
+  --color-border: #d6dfda;
+  --color-accent: #0e6b57;
+  --color-on-accent: #fff;
+  --color-danger: #b3412e;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f1b18;
+    --color-surface: #172823;
+    --color-text: #e6f0ec;
+    --color-muted: #92a8a1;
+    --color-border: #2a3f38;
+    --color-accent: #4cc7a6;
+    --color-on-accent: #0b1a16;
+    --color-danger: #ff8a73;
+  }
+}
