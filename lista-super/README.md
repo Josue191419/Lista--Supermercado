@@ -23,11 +23,13 @@ lista-super/
 
 ## Cómo probarlo
 
-Los módulos de JavaScript necesitan un servidor (no funcionan abriendo el archivo con doble clic). Usa la extensión **Live Server** de VS Code, o en la terminal: `python3 -m http.server 8000` y abre http://localhost:8000.
+Los módulos de JavaScript necesitan un servidor (no funcionan abriendo el archivo con doble clic). Usa la extensión **Live Server** de VS Code, o en la terminal: `python3 -m http.server 8000` y abre http://localhost:8000. Para escanear, permite el acceso a la cámara y usa HTTPS o localhost. Si el navegador no ofrece `BarcodeDetector`, la aplicación carga el lector ZXing local desde `js/vendor/zxing.min.js`.
+
+El lector ZXing Browser 0.2.1 se distribuye bajo licencia MIT; el texto de la licencia está en `js/vendor/ZXING-LICENSE.txt`.
 
 ## Publicar en GitHub Pages
 
-Sube la carpeta a un repositorio → Settings → Pages → Deploy from a branch → `main` / `(root)`.
+Sube la carpeta a un repositorio → Settings → Pages → Deploy from a branch → `main` / `(root)`. Incluye también `js/vendor/zxing.min.js` para que funcione el lector de respaldo.
 
 ## Cómo cambiar cosas
 

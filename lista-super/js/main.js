@@ -67,7 +67,15 @@ const scanner = createScanner({
   dialog: elements.scanner,
   video: elements.scannerVideo,
   onCode: handleScannedCode,
-  onError: (reason) => ui.showStatus(reason === "unsupported" ? MESSAGES.scanUnsupported : MESSAGES.cameraDenied),
+  onError: (reason) => {
+    const message = {
+      insecure: MESSAGES.scanInsecure,
+      unsupported: MESSAGES.scanUnsupported,
+      camera: MESSAGES.cameraDenied,
+      fallback: MESSAGES.scanFallback,
+    };
+    ui.showStatus(message[reason]);
+  },
 });
 
 elements.form.addEventListener("submit", handleSubmit);
