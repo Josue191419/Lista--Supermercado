@@ -13,6 +13,7 @@ lista-super/
 │   └── components.css  Estilos de cada componente (BEM)
 └── js/
     ├── main.js         Punto de entrada: conecta eventos, estado y vista
+    ├── catalog.js      Consulta nombre y precios públicos por código
     ├── store.js        Estado: agregar, cambiar cantidad, borrar, totales (sin DOM)
     ├── ui.js           Única capa que toca el DOM
     ├── scanner.js      Cámara y lector de códigos de barras
@@ -24,6 +25,8 @@ lista-super/
 ## Cómo probarlo
 
 Los módulos de JavaScript necesitan un servidor (no funcionan abriendo el archivo con doble clic). Usa la extensión **Live Server** de VS Code, o en la terminal: `python3 -m http.server 8000` y abre http://localhost:8000. Para escanear, permite el acceso a la cámara y usa HTTPS o localhost. Si el navegador no ofrece `BarcodeDetector`, la aplicación carga el lector ZXing local desde `js/vendor/zxing.min.js`.
+
+Después de leer un código, la app busca el nombre en Open Food Facts y el último precio comunitario en colones reportado para Costa Rica en Open Prices. Solo agrega el producto automáticamente si encuentra ambos datos; muestra la fecha y el comercio reportados, ya que el precio puede estar desactualizado. Si no hay precio disponible, muestra el nombre y código para completar el precio. Solo se envía el código leído a esos servicios; las imágenes de cámara se procesan en el navegador.
 
 El lector ZXing Browser 0.2.1 se distribuye bajo licencia MIT; el texto de la licencia está en `js/vendor/ZXING-LICENSE.txt`.
 

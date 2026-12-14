@@ -1,6 +1,7 @@
 // Punto de entrada: conecta eventos con el estado (store) y la vista (ui).
 import { MESSAGES } from "./config.js";
-import { parsePrice } from "./format.js";
+import { lookupPrice, lookupProduct } from "./catalog.js";
+import { formatMoney, parsePrice } from "./format.js";
 import { createScanner } from "./scanner.js";
 import { createStore } from "./store.js";
 import * as ui from "./ui.js";
@@ -51,16 +52,48 @@ function handleClear() {
   store.clearItems();
 }
 
-function handleScannedCode(code) {
+async function handleScannedCode(code) {
   const known = store.findInCatalog(code);
   if (known) {
-    ui.fillForm({ ...known, code });
-    ui.showStatus(MESSAGES.codeKnown);
-  } else {
-    ui.fillForm({ code });
-    ui.showStatus(MESSAGES.codeNew);
-    ui.focusField("name");
+    const { item } = store.addItem({ ...known, code });
+    ui.clearForm();
+    ui.showStatus(MESSAGES.scannedAdded(item.name, formatMoney(item.price), "precio guardado"));
+    return;
   }
+
+  ui.showStatus(MESSAGES.scanLookup);
+  let product;
+  try {
+    product = await lookupProduct(code);
+  } catch {
+    ui.fillForm({ code });
+    ui.showStatus(MESSAGES.catalogLookupFailed);
+    return;
+  }
+  if (!product) {
+    ui.fillForm({ code });
+    ui.showStatus(MESSAGES.productNotFound);
+    return;
+  }
+
+  let price;
+  try {
+    price = await lookupPrice(code);
+  } catch {
+    ui.fillForm({ name: product.name, code });
+    ui.showStatus(MESSAGES.priceLookupFailed(product.name));
+    return;
+  }
+  if (!price) {
+    ui.fillForm({ name: product.name, code });
+    ui.showStatus(MESSAGES.priceUnavailable(product.name));
+    return;
+  }
+
+  const { item } = store.addItem({ name: product.name, price: price.amount, code });
+  ui.clearForm();
+  const source = [price.date, price.location].filter(Boolean).join(" · ");
+  ui.showStatus(MESSAGES.scannedAdded(item.name, formatMoney(item.price), source));
 }
 
 const scanner = createScanner({
@@ -72,6 +105,7 @@ const scanner = createScanner({
       insecure: MESSAGES.scanInsecure,
       unsupported: MESSAGES.scanUnsupported,
       camera: MESSAGES.cameraDenied,
+      fallback: MESSAGES.scanFallback,
     };
     ui.showStatus(message[reason]);
   },

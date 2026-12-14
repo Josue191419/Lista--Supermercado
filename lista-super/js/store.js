@@ -44,7 +44,7 @@ export function createStore() {
     );
     let item;
     if (existing) {
-      item = { ...existing, qty: existing.qty + 1 };
+      item = { ...existing, name, price, code: code || existing.code, qty: existing.qty + 1 };
       items = items.map((i) => (i.id === item.id ? item : i));
     } else {
       item = { id: makeId(), name, price, qty: 1, code };
