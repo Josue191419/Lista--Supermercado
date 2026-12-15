@@ -1,15 +1,17 @@
 /* Variables de diseño: colores, espacios, radios y tipografía. */
 :root {
-  --color-bg: #f3f7f2;
-  --color-surface: rgba(255, 255, 255, 0.96);
-  --color-text: #17372f;
-  --color-muted: #6b7f79;
-  --color-border: #dde7e1;
-  --color-accent: #16765f;
-  --color-on-accent: #fff;
-  --color-accent-soft: #e5f3ed;
-  --color-danger: #bd4b3a;
-  --shadow-card: 0 10px 30px rgba(31, 77, 62, 0.08);
+  --color-bg: #0d1628;
+  --color-surface: #17243a;
+  --color-surface-raised: #1b2a44;
+  --color-field: #1b2a43;
+  --color-text: #edf3ff;
+  --color-muted: #9aa8bf;
+  --color-border: #263b5a;
+  --color-accent: #5dca85;
+  --color-on-accent: #07120d;
+  --color-accent-soft: #203e35;
+  --color-danger: #ff927d;
+  --shadow-card: 0 14px 34px rgba(2, 8, 18, 0.24);
 
   --space-1: 4px;
   --space-2: 8px;

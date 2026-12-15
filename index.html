@@ -12,30 +12,33 @@
 </head>
 <body>
   <main class="app">
+    <div class="app-top">
     <header class="app-header">
       <div class="app-header__brand">
-        <span class="app-header__icon" aria-hidden="true">🛒</span>
+        <span class="app-header__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 3h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 7H7" /><circle cx="9" cy="19" r="1" /><circle cx="17" cy="19" r="1" /></svg>
+        </span>
         <div>
-          <p class="app-header__eyebrow">Mi compra</p>
           <h1 class="app-header__title">Lista del súper</h1>
+          <p class="app-header__eyebrow" id="summary-count"></p>
         </div>
       </div>
     </header>
 
     <section class="summary" aria-live="polite">
       <div class="summary__copy">
-      <p class="summary__count" id="summary-count"></p>
         <p class="summary__label">Total estimado</p>
       </div>
       <p class="summary__total" id="summary-total"></p>
     </section>
+    </div>
 
     <form class="card" id="item-form" novalidate>
       <div class="card__heading">
         <div>
-          <p class="card__eyebrow">Nuevo producto</p>
           <h2 class="card__title">Agregar a la lista</h2>
         </div>
+        <span class="card__basket" aria-hidden="true">🧺</span>
       </div>
       <div class="field">
         <label class="field__label" for="field-name">Nombre del producto</label>
@@ -52,17 +55,17 @@
         </div>
       </div>
       <div class="card__actions">
-        <button class="btn" type="button" id="scan-button">Escanear código</button>
-        <button class="btn btn--primary" type="submit">Agregar a la lista</button>
+        <button class="btn" type="button" id="scan-button">⊞ &nbsp; Escanear código</button>
+        <button class="btn" type="button" id="price-label-button">▣ &nbsp; Fotografiar etiqueta</button>
       </div>
-      <button class="btn btn--block" type="button" id="price-label-button">Fotografiar etiqueta de precio</button>
+      <button class="btn btn--primary btn--submit" type="submit">Agregar a la lista</button>
       <input id="price-label-input" type="file" accept="image/*" capture="environment" hidden>
       <p class="status" id="status" role="status"></p>
     </form>
 
     <section class="card">
       <ul class="items" id="items"></ul>
-      <p class="empty" id="empty">La lista está vacía. Escanea o escribe tu primer producto.</p>
+      <p class="empty" id="empty"><strong>La lista está vacía</strong><span>Escanea o escribe tu primer producto para empezar</span></p>
       <div class="card__footer" id="list-footer" hidden>
         <p class="hint">Si agregas el mismo producto, se suma la cantidad.</p>
         <button class="btn btn--ghost btn--danger" type="button" id="clear-button"></button>
