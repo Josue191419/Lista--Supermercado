@@ -12,12 +12,31 @@
 </head>
 <body>
   <main class="app">
+    <header class="app-header">
+      <div class="app-header__brand">
+        <span class="app-header__icon" aria-hidden="true">🛒</span>
+        <div>
+          <p class="app-header__eyebrow">Mi compra</p>
+          <h1 class="app-header__title">Lista del súper</h1>
+        </div>
+      </div>
+    </header>
+
     <section class="summary" aria-live="polite">
+      <div class="summary__copy">
       <p class="summary__count" id="summary-count"></p>
+        <p class="summary__label">Total estimado</p>
+      </div>
       <p class="summary__total" id="summary-total"></p>
     </section>
 
     <form class="card" id="item-form" novalidate>
+      <div class="card__heading">
+        <div>
+          <p class="card__eyebrow">Nuevo producto</p>
+          <h2 class="card__title">Agregar a la lista</h2>
+        </div>
+      </div>
       <div class="field">
         <label class="field__label" for="field-name">Nombre del producto</label>
         <input class="field__input" id="field-name" autocomplete="off" placeholder="Ej.: Arroz 1 kg">

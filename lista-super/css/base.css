@@ -5,19 +5,27 @@
 body {
   margin: 0;
   background: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 10% 0%, var(--color-accent-soft), transparent 28rem),
+    linear-gradient(180deg, transparent 0, rgba(255, 255, 255, 0.24) 100%);
   color: var(--color-text);
   font: 1rem/1.4 var(--font-sans);
+  min-height: 100vh;
 }
 
 p { margin: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
 
 .app {
-  max-width: 560px;
+  max-width: 620px;
   margin: 0 auto;
   padding: var(--space-4);
   padding-top: max(var(--space-4), env(safe-area-inset-top));
   padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+}
+
+@media (min-width: 700px) {
+  .app { padding-top: 32px; }
 }
 
 :focus-visible {
